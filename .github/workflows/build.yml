@@ -18,14 +18,21 @@ jobs:
       with:
         python-version: '3.11'
 
-    - name: Установка PyInstaller
+    - name: Установка зависимостей и PyInstaller
       run: |
         python -m pip install --upgrade pip
+        pip install -r requirements.txt
         pip install pyinstaller
 
     - name: Сборка VPP.exe
       run: |
-        pyinstaller --onefile --noconsole --clean --name VPP data_comparison_2.py
+        pyinstaller --onefile --noconsole --clean --name VPP `
+          --hidden-import=openpyxl `
+          --hidden-import=xlrd `
+          --hidden-import=lxml `
+          --hidden-import=lxml.etree `
+          --hidden-import=lxml._elementpath `
+          data_comparison_3.py
 
     - name: Загрузка готового EXE в артефакты
       uses: actions/upload-artifact@v4
